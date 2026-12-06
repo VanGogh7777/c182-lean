@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C182DirectionalRankRegistry.dependent_measured_matching_rate",
+    "C182DirectionalRankRegistry.visible_independent_measured_ceiling",
+    "C182DirectionalRankRegistry.actual_proper_phase_masks_at_positive_radius",
+    "C182DirectionalRankRegistry.actual_round_phase_uniform_crossover",
+    "C182DirectionalRankRegistry.actual_round_signed_endpoint_contrast",
+    "C182DirectionalRankRegistry.actual_round_no_transversal_phase_ceiling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

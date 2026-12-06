@@ -1,0 +1,16 @@
+# C182 Original v0.4 Pass B2
+
+*Directional rank and selective hole probabilities in a spherical Fermi gas*, Mark Gladden, 19 November 2026. The adopted PDF has SHA-256 `ba7addd3186d60de10fc9a7de35a61c125fff03c98baaa498ab81aa2743e5c71`. The source is C182 / A62U2-001-2 / C182-review-018 / DRE16 / null branch, retained science SHA-256 `a9a928f72a804387f0533821e9e698228dfdda5ab4ff304e75621fe3894d1593`.
+
+| Printed claim | Declaration in `C182DirectionalRankRegistry` | Native proof in `C182FiniteTag` |
+|---|---|---|
+| Theorem 1(i), p. 2 and §§3–4. A dependent family on an actual affine line gives matching positive order `R^(d+1)` bounds for the measured excess. | `dependent_measured_matching_rate` | `actual_round_dependent_measured_rate_Thm1_i` |
+| Theorem 1(ii), p. 2 and §4. Independence on every actual affine line gives nonnegative excess and an eventual `C R^d log R` ceiling. | `visible_independent_measured_ceiling` | `actual_round_visible_independent_Thm1_ii` |
+| Corollary 2 first sentence, p. 2, and §3 Eq. (9). At every positive radius any two unit phases have the same proper-mask holes. Both measures give their own exact native coefficient series on every mask of the same marked space. | `actual_proper_phase_masks_at_positive_radius` | `actual_proper_phase_masks_at_positive_radius` |
+| Corollary 2 Eq. (4), p. 2. A common open transversal gives a two-sided phase-uniform crossover of order `R^d [1 + min(R, log(1/λ))]` on the actual full mask. The Lean envelope gives `1 + R` at the singular Gram endpoint. | `actual_round_phase_uniform_crossover` | `actual_round_phase_uniform_crossover` |
+| Corollary 2 Eqs. (3)–(5), p. 2. Under a common open transversal the signed full-hole log-ratio `log[H(0)/H(π)]` and `J3(π)` have matching positive order `R^(d+1)` bounds, with `|J3(0)|` bounded by order `R^d`. The exact signed difference and proper-mask equalities use those same physical measures. | `actual_round_signed_endpoint_contrast` | `actual_round_signed_endpoint_contrast` |
+| Corollary 2 no-transversal clause, p. 2 and §4. With no common line through the three open probes, one `C R^d log R` ceiling bounds the measured excess uniformly in phase. | `actual_round_no_transversal_phase_ceiling` | `actual_round_no_transversal_phase_ceiling` |
+
+The six declarations share the actual marked-pocket model, the reflected occupied Fourier band `−RA`, the exact void coefficient and the common-mask definition. Theorem 1 has arbitrary finite tag and spin dimensions. Corollary 2 specializes the physical model to the three unit tags realizing the manuscript’s phase Gram in Eq. (2). Each phase uses one full configuration law for all smaller masks. The crossover and endpoint bounds retain the common open-line hypothesis, and the converse phase bound retains its no-common-line hypothesis. The phase results use pairwise disjointness, which follows from the manuscript’s positive pairwise separation.
+
+The common exterior packet construction for the spherical detector supports the shared result in §4 and Appendix B. A general tangent-ball aperture, standalone eigenvalue count, separately exported moving-phase rates, the disk example, and the two-tag calibration are outside the selected declaration group.

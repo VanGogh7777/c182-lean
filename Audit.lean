@@ -1,0 +1,7 @@
+module
+import Solution
+
+#check @C182DirectionalRankRegistry.dependent_measured_matching_rate
+#print axioms C182DirectionalRankRegistry.dependent_measured_matching_rate
+#check @C182DirectionalRankRegistry.visible_independent_measured_ceiling
+#print axioms C182DirectionalRankRegistry.visible_independent_measured_ceiling

@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: Directional rank and phase-sensitive joint voids
+  description: Physical directional-rank bounds and phase-uniform three-pocket void probabilities for
+    the spherical Fermi gas.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+classification:
+  arxiv:
+  - math.PR
+  - math-ph
+  msc2020:
+  - 60G55
+  - 47A10
+sources:
+- title: Directional rank and selective hole probabilities in a spherical Fermi gas
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: Original v0.4, final Pass B2, Theorem 1 and Corollary 2.
+  note: Included adopted manuscript at paper/c182_manuscript_v0_4_pass_b2.pdf.
+- type: paper
+  title: Determinantal random point fields
+  authors:
+  - Alexander Soshnikov
+  id: https://doi.org/10.1070/RM2000v055n05ABEH000321
+  relationship: background
+  location: Theorem 2 / Eq. (1.28)
+  note: Determinantal point-process and void generating-function background for the integrated
+    determinant series.
+- type: paper
+  title: Distinguishability and many-particle interference
+  authors:
+  - Adrian J. Menssen
+  - Alex E. Jones
+  - Benjamin J. Metcalf
+  - Malte C. Tichy
+  - Stefanie Barz
+  - W. Steven Kolthammer
+  - Ian A. Walmsley
+  id: https://doi.org/10.1103/PhysRevLett.118.153603
+  relationship: background
+  note: Three-ray phase precedent in an optical experiment, not a Fermi hole bound.
+status:
+  scope: Theorem 1 and the physical proper-mask invariance, uniform crossover, signed endpoint contrast
+    and no-transversal ceiling of Corollary 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+    prompting_notes: AI systems assisted the mathematics, Lean proofs, source review and manuscript drafting
+      under human direction.
+  notes: Mark Gladden directed the work. The formalization uses independently reviewed native proof sources.
+fidelity:
+  divergences: The phase envelope uses a real-valued logarithm of the maximum of the finite exponential
+    cutoff and the least Gram value, including the singular phase. The Corollary 2 fixed-radius invariance
+    is stated at positive radius. The spherical shared exterior packet construction supports the selected
+    statements. The general tangent-ball formulation, a separate eigenvalue-count statement, and separate
+    moving-phase and disk examples are outside the selected scope.
+review:
+  status: agent-reviewed
+  notes: Independent source review checked the literal marked model, Fourier-band orientation, fixed phase
+    before all mask readings, and uniformity of the printed rate and signed contrast.
+alignment:
+  statements:
+  - source: Theorem 1(i), p. 2 and Sections 3–4.
+    lean: C182DirectionalRankRegistry.dependent_measured_matching_rate
+    module: Solution
+    status: proved
+  - source: Theorem 1(ii), p. 2 and Section 4.
+    lean: C182DirectionalRankRegistry.visible_independent_measured_ceiling
+    module: Solution
+    status: proved
+  - source: Corollary 2 proper-mask invariance, p. 2, and Eq. (9).
+    lean: C182DirectionalRankRegistry.actual_proper_phase_masks_at_positive_radius
+    module: Solution
+    status: proved
+  - source: Corollary 2 and Eq. (4), common-transversal crossover, p. 2.
+    lean: C182DirectionalRankRegistry.actual_round_phase_uniform_crossover
+    module: Solution
+    status: proved
+  - source: Corollary 2 and Eqs. (3)–(5), signed endpoint contrast, p. 2.
+    lean: C182DirectionalRankRegistry.actual_round_signed_endpoint_contrast
+    module: Solution
+    status: proved
+  - source: Corollary 2 no-transversal ceiling, pp. 2–3.
+    lean: C182DirectionalRankRegistry.actual_round_no_transversal_phase_ceiling
+    module: Solution
+    status: proved
